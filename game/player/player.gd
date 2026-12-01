@@ -3,13 +3,13 @@ class_name Player extends CharacterBody2D
 @onready var criticalTime: Timer = $CriticalTime
 @onready var bounce: AudioStreamPlayer = $Bounce
 
-@export var gravity: float = 980.0
-@export var motion: int = 300
+@export var GRAVITY: float = 980.0
+@export var MOTION: int = 300
 @export var levelBoundary: float = 20
-@export var levelMultiplier: Array = [-1.4, -1.8]
+@export var levelMultiplier: Array = [-1.8, -1.4]
 var speed: int = 0
 var graviAcc: float = 0
-var bounceMultiplier: float = -1.1
+var bounceMultiplier: float = -0.8
 var jumped: bool = false
 var level: int = 0
 var height: float = 0
@@ -22,8 +22,8 @@ func _physics_process(delta: float) -> void:
 	height = (900 - global_position.y) / 100
 	if Input.is_action_just_pressed("Jump") and !jumped:
 		# activate movement after first jump
-		graviAcc = gravity
-		speed = motion
+		graviAcc = GRAVITY
+		speed = MOTION
 		hasMoved = true
 		# increase the multiplier temporarily
 		criticalTime.start(level + 1)
@@ -68,7 +68,7 @@ func _on_trampoline_body_entered(body: Node2D) -> void:
 			Global.gameOver = true
 				
 		velocity.y = velocity.y * bounceMultiplier
-		bounceMultiplier = -1.1 # reset the multiplier after each jump
+		bounceMultiplier = -0.8 # reset the multiplier after each jump
 		if jumped:
 			bounce.play()
 		jumped = false # reset jump state
@@ -82,6 +82,6 @@ func _on_trampoline_body_entered(body: Node2D) -> void:
 func _on_critical_time_timeout():
 	# reduce the multiplier if time out
 	if velocity.y > 0:
-		bounceMultiplier = -1.1
+		bounceMultiplier = -0.8
 	if Global.damaged: # damaged but failed to hit within time
 		Global.gameOver = true
